@@ -1,0 +1,46 @@
+{
+  "manifest_version": "0.3",
+  "name": "thermal-printer",
+  "display_name": "Thermal Printer",
+  "version": "1.0.0",
+  "description": "Control an MX10 Bluetooth thermal label printer — scan, connect, print text, images, and formatted labels.",
+  "author": {
+    "name": "Maarten"
+  },
+  "license": "MIT",
+  "keywords": ["printer", "thermal", "bluetooth", "label", "MX10"],
+  "userConfig": {
+    "printer_address": {
+      "description": "Bluetooth address of your printer (e.g. AA:BB:CC:DD:EE:FF). Leave empty to use discover_printers.",
+      "sensitive": false
+    }
+  },
+  "tools": [
+    {"name": "discover_printers", "description": "Scan for nearby compatible Bluetooth thermal printers"},
+    {"name": "connect_printer", "description": "Connect to a thermal printer by Bluetooth address"},
+    {"name": "disconnect_printer", "description": "Disconnect from the current printer"},
+    {"name": "printer_status", "description": "Check printer connection state"},
+    {"name": "print_text", "description": "Print text with configurable font, alignment, and energy"},
+    {"name": "print_image_file", "description": "Print a PNG/JPG/BMP image file"},
+    {"name": "print_image_base64", "description": "Print a base64-encoded image"},
+    {"name": "print_label", "description": "Print a formatted stock label with title, subtitle, barcode, and details"}
+  ],
+  "server": {
+    "type": "python",
+    "entry_point": "server/server.py",
+    "mcp_config": {
+      "command": "/Users/maarten/.pyenv/versions/3.14.3/bin/python3.14",
+      "args": ["${__dirname}/server/server.py"],
+      "env": {
+        "PYTHONPATH": "${__dirname}/lib",
+        "PRINTER_ADDRESS": "${user_config.printer_address}"
+      }
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin"],
+    "runtimes": {
+      "python": ">=3.9"
+    }
+  }
+}

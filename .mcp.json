@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "thermal-printer": {
+      "command": "/Volumes/webdev/ai/claude/mpprinter/.venv/bin/python3.14",
+      "args": ["/Volumes/webdev/ai/claude/mpprinter/server.py"],
+      "cwd": "/Volumes/webdev/ai/claude/mpprinter"
+      "env": {                                                                                                                                                                                                                              
+        "PRINTER_ADDRESS": "AA:BB:CC:DD:EE:FF"                                                                                                                                                                                            
+      }                                                                                                                                                                                                                                     
+    }
+  }
+}
